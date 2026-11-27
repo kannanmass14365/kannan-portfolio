@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Kannan | Full Stack &amp; Python Developer</title>
+<meta name="description" content="Portfolio of M. Kannan, B.Sc. Computer Science graduate and aspiring Full Stack / Python Developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#05060D; --card:#0B1022; --ink:#F2F5FF; --muted:#A3AECB;
+  --accent:#3D8BFF; --rose:#FF2E93; --accent-soft:#12204A; --line:#1B2547;
+  --display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:radial-gradient(900px 600px at 0% 0%,rgba(61,139,255,.22),transparent 60%),radial-gradient(800px 600px at 100% 100%,rgba(255,46,147,.2),transparent 60%),var(--paper);background-attachment:fixed;color:var(--ink);line-height:1.65;font-size:18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(5,6,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:16px;flex-wrap:wrap;padding:8px 0}
+.brand{font-family:var(--display);font-weight:800;text-decoration:none;font-size:1.15rem}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.98rem}
+nav ul a:hover{color:var(--rose)}
+
+/* hero */
+#home{padding:72px 0 64px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero p.hi{color:var(--muted);margin-bottom:4px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3rem,9vw,5.6rem);line-height:.98;letter-spacing:-.03em}
+h2.role{font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,3vw,1.6rem);color:var(--rose);margin:16px 0 18px;text-shadow:0 0 18px rgba(255,46,147,.45)}
+.hero .lead{max-width:34em;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;border:2px solid var(--accent)}
+.btn.primary{background:linear-gradient(90deg,#3D8BFF,#FF2E93);border-color:transparent;color:#fff}
+.btn.primary:hover{filter:brightness(1.12);box-shadow:0 0 22px rgba(255,46,147,.45)}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft);border-color:var(--rose);color:#fff}
+.photo{justify-self:center;width:min(320px,70vw);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--card);box-shadow:0 0 0 3px var(--rose),0 0 40px rgba(255,46,147,.5),0 0 90px rgba(61,139,255,.35)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* sections */
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+h3.title{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.02em;margin-bottom:24px}
+#about p{max-width:40em;margin-bottom:14px;color:var(--muted)}
+#about p:first-of-type{color:var(--ink)}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.skill-groups h4{font-family:var(--display);font-size:1.05rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{background:var(--accent-soft);color:#A9CBFF;border:1px solid #27407F;padding:4px 14px;border-radius:999px;font-size:.95rem;font-weight:600}
+
+/* projects */
+.project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;margin-bottom:24px}
+.project h4{font-family:var(--display);font-size:1.45rem;line-height:1.25;margin-bottom:10px}
+.project p{color:var(--muted);margin-bottom:14px}
+.project h5{font-size:1rem;margin-bottom:6px}
+.project ul{padding-left:20px;margin-bottom:18px;color:var(--muted)}
+.project li{margin-bottom:4px}
+.stack{font-size:.95rem;color:#C9D6FF;font-weight:600;margin-bottom:16px}
+.project a.link{color:var(--rose);font-weight:600}
+
+/* education */
+.edu{border-left:4px solid var(--rose);padding-left:20px;margin-bottom:22px}
+.edu h4{font-family:var(--display);font-size:1.2rem}
+.edu p{color:var(--muted)}
+
+/* contact */
+#contact p.intro{margin-bottom:20px;color:var(--muted)}
+.contact-list{display:flex;flex-wrap:wrap;gap:12px;list-style:none}
+.contact-list a{display:inline-block;padding:10px 20px;border:2px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}
+.contact-list a:hover{border-color:var(--rose);color:var(--rose);box-shadow:0 0 18px rgba(255,46,147,.3)}
+footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:left}
+  .photo{order:-1;justify-self:start;width:200px}
+  #home{padding-top:40px}
+  .project{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#home">Kannan M</a>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="wrap hero">
+    <div>
+      <p class="hi">Hello, I'm</p>
+      <h1>Kannan M</h1>
+      <h2 class="role">Aspiring Full Stack Developer | Python Developer</h2>
+      <p class="lead">I'm a B.Sc. Computer Science graduate from Tamil Nadu who builds full-stack web applications and computer vision projects with Python and JavaScript.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn ghost" href="Kannan_Resume.pdf" download>Download Resume</a>
+        <a class="btn ghost" href="#contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="photo"><img src="profile.jpg" alt="Portrait of M. Kannan" width="640" height="640"></div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <h3 class="title">About Me</h3>
+    <p>I'm a B.Sc. Computer Science student with hands-on experience building full-stack web applications using HTML5, CSS3, JavaScript, Node.js, Express.js and MySQL.</p>
+    <p>I also built a computer vision project in Python and OpenCV that recognizes Indian Sign Language gestures in real time. I enjoy developing REST APIs, connecting databases and solving problems step by step.</p>
+    <p>I'm looking for an entry-level Full Stack Developer or Python Developer role where I can keep learning and ship useful software.</p>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <h3 class="title">Skills</h3>
+    <div class="skill-groups">
+      <div>
+        <h4>Languages</h4>
+        <ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul>
+      </div>
+      <div>
+        <h4>Frameworks &amp; Runtime</h4>
+        <ul class="chips"><li>Node.js</li><li>Express.js</li><li>Django</li></ul>
+      </div>
+      <div>
+        <h4>Database</h4>
+        <ul class="chips"><li>MySQL</li></ul>
+      </div>
+      <div>
+        <h4>Web &amp; APIs</h4>
+        <ul class="chips"><li>REST APIs</li><li>Responsive Web Design</li><li>Full-Stack Development</li></ul>
+      </div>
+      <div>
+        <h4>Computer Vision</h4>
+        <ul class="chips"><li>OpenCV</li><li>Machine Learning</li><li>OCR</li></ul>
+      </div>
+      <div>
+        <h4>Tools &amp; Concepts</h4>
+        <ul class="chips"><li>Git &amp; GitHub</li><li>MS Office</li><li>Data Structures (basic)</li><li>Problem Solving</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <h3 class="title">Projects</h3>
+
+    <article class="project">
+      <h4>SmartCart: Full-Stack E-Commerce Application with OCR-Based Seller Verification</h4>
+      <p>A full-stack e-commerce platform where sellers register with documents that are checked automatically using Python OCR, and admins approve sellers and manage orders.</p>
+      <h5>What I did:</h5>
+      <ul>
+        <li>Built product browsing, search, filtering and order management</li>
+        <li>Designed responsive interfaces with HTML5, CSS3 and JavaScript</li>
+        <li>Created backend services and RESTful APIs with Node.js and Express.js</li>
+        <li>Stored customer and order data in a MySQL database</li>
+        <li>Added automated seller document verification using Python-based OCR</li>
+        <li>Built admin features for seller verification and order management</li>
+      </ul>
+      <p class="stack">HTML5 • CSS3 • JavaScript • Node.js • Express.js • Python • MySQL • REST APIs • Git</p>
+      <a class="link" href="https://github.com/kannanmass14365" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+
+    <article class="project">
+      <h4>Indian Sign Language Recognition System for Deaf and Mute People</h4>
+      <p>My final year project: a real-time system that recognizes Indian Sign Language gestures to support communication for deaf and mute people.</p>
+      <h5>What I did:</h5>
+      <ul>
+        <li>Built a gesture detection and classification pipeline with OpenCV for image processing</li>
+        <li>Trained a machine learning model to predict gestures in real time</li>
+        <li>Designed the system around accessibility and inclusive everyday communication</li>
+      </ul>
+      <p class="stack">Python • OpenCV • Machine Learning</p>
+      <a class="link" href="https://github.com/kannanmass14365" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <h3 class="title">Education</h3>
+    <div class="edu">
+      <h4>B.Sc. Computer Science</h4>
+      <p>Arts and Science College, Ariyalur</p>
+      <p>Graduation: 2026</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <h3 class="title">Contact Me</h3>
+    <p class="intro">I'm open to Full Stack Developer and Python Developer opportunities. Send me a message.</p>
+    <ul class="contact-list">
+      <li><a href="mailto:kannan18kan00@gmail.com">Email</a></li>
+      <li><a href="https://linkedin.com/in/kannan781b972a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/kannanmass14365" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="tel:+919092188769">+91 90921 88769</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 M. Kannan. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
